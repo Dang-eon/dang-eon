@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 바람 요정</title>
+<link rel="icon" href="assets/kite.png">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head><body class="mode-p">
+<canvas id="cv"></canvas>
+
+<div class="screen on" id="setup"><div class="card">
+<div class="hd"><img class="hk" src="assets/kite.png" alt=""><div><h1>AI 바람 요정</h1><p class="sub">연이 되어 바람을 타고 날아 보아요</p></div></div>
+<fieldset><legend>진행 방식</legend><div class="row">
+<label class="chip"><input type="radio" name="pm" value="p" checked><span>📋 배치 모드</span></label>
+<label class="chip"><input type="radio" name="pm" value="r"><span>🎲 랜덤 모드</span></label></div>
+<p class="hint" id="pmh" style="margin:8px 0 0">바람 순서와 시간을 블록으로 미리 정해요.</p></fieldset>
+<fieldset class="plc"><legend>블록 순서 정하기</legend><p class="hint">위에서부터 차례로 진행돼요. 일반 바람 = 다음 바람이 오기 전 기본 바람 소리, 상황 소리 = 그 바람의 소리가 나오는 시간.</p><div id="bl"></div><button type="button" class="big alt" id="ab" style="font-size:18px;padding:10px">＋ 블록 추가</button></fieldset>
+<fieldset class="rnd"><legend>몇 번 놀까요? <b id="rv">4</b>번</legend><input type="range" id="rd" min="4" max="10" step="1" value="4" style="width:100%;height:36px;accent-color:var(--kite)" aria-label="놀이 횟수"></fieldset>
+<fieldset class="rnd"><legend>어떤 바람을 불게 할까요?</legend><p class="hint">고른 바람만 무작위로 나와요. (최소 1개)</p><div class="row" id="wr">
+<label class="chip"><input type="checkbox" name="wk" value="breeze" checked><span>🍃 산들바람</span></label>
+<label class="chip"><input type="checkbox" name="wk" value="whirl" checked><span>🌪️ 회오리바람</span></label>
+<label class="chip"><input type="checkbox" name="wk" value="gust" checked><span>💨 거센 돌풍</span></label>
+<label class="chip"><input type="checkbox" name="wk" value="calm" checked><span>🌿 바람 멈춤</span></label>
+<label class="chip"><input type="checkbox" name="wk" value="tangle" checked><span>🌳 실 엉킴</span></label>
+<label class="chip"><input type="checkbox" name="wk" value="birds" checked><span>🐦 새떼 등장</span></label></div></fieldset>
+<fieldset id="aifs"><legend>AI로 새 바람 더하기</legend><div class="row" style="align-items:center"><input id="aiq" type="text" maxlength="12" placeholder="예: 눈보라 (비우면 AI가 정해요)" aria-label="새 바람 주제" style="flex:1;min-width:150px;font:inherit;font-size:17px;padding:10px 14px;border-radius:999px;border:3px solid var(--line);background:var(--card);color:var(--ink)"><button type="button" class="big alt" id="aig" style="width:auto;font-size:18px;padding:10px 20px">✨ AI로 새 바람 만들기</button></div><p class="hint" id="ais" role="status" style="margin-top:8px"></p></fieldset>
+<fieldset><legend>화면에 요정을 보여줄까요?</legend><p class="hint">바람이 멈추면 효과음이 나오고 연이 움직여요. 요정은 그때 화면에 나타나는 캐릭터예요.</p><div class="row">
+<label class="chip"><input type="radio" name="md" value="mix" checked><span>번갈아</span></label>
+<label class="chip"><input type="radio" name="md" value="fairy"><span>항상 요정</span></label>
+<label class="chip"><input type="radio" name="md" value="sound"><span>요정 없이</span></label></div></fieldset>
+<label class="tg"><input type="checkbox" id="sf" checked>시작 전 안전 약속 안내하기</label>
+<button class="big" id="go">놀이 시작!</button>
+</div></div>
+
+<div class="screen" id="play">
+<div id="dots"></div>
+<div id="fairy" data-mood="idle">
+<img id="fimg" src="assets/fairy_idle.png" alt="" draggable="false"></div>
+<div id="ci">🪁</div><p id="cap"></p>
+<div id="pz">잠시 멈췄어요</div>
+<div id="end"><button class="big" id="again">다시 놀기</button><button class="big alt" id="back">설정으로</button></div>
+<div id="hud"><button id="bp">⏸ 일시정지</button><button id="bs">🌬️ 지금 바람 멈추기</button><span id="hw"><button data-k="breeze" title="산들바람 불기" aria-label="산들바람 불기">🍃</button><button data-k="whirl" title="회오리바람 불기" aria-label="회오리바람 불기">🌪️</button><button data-k="gust" title="거센 돌풍 불기" aria-label="거센 돌풍 불기">💨</button><button data-k="calm" title="바람 멈춤" aria-label="바람 멈춤">🌿</button><button data-k="tangle" title="실 엉킴" aria-label="실 엉킴">🌳</button><button data-k="birds" title="새떼 등장" aria-label="새떼 등장">🐦</button></span><button id="bn">⏭ 다음 라운드</button><button id="bx">✕ 끝내기</button></div>
+</div>
+
+<script src="js/app.js"></script>
+</body></html>
